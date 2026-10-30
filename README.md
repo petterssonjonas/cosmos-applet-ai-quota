@@ -35,6 +35,10 @@ rustup update stable
 rustup default stable
 ```
 
+The checked-in `Cargo.lock` selects libcosmic revision `95236a944bfd51c63a2fc65fe50a592c47168d40`
+for the COSMIC 1.11 compatibility baseline, including upstream startup socket fixes.
+The build recipes use `--locked`; keep the lockfile rather than updating all dependencies when troubleshooting.
+
 ## Build and install
 
 Use `sudo` only for package prerequisites above, never for these build or install commands:
@@ -53,6 +57,11 @@ In a development container, use your host-mapped normal user, not root.
 
 Open **COSMIC Settings → Desktop → Panel → Configure panel applets**. Add **Cosmos AI Quota** (`dev.jp.CosmosAppletAiQuota`).
 Remove and add the applet again after an upgrade. Installation does not change the panel layout.
+
+If the applet is missing from the picker, check that `~/.local/share/applications/dev.jp.CosmosAppletAiQuota.desktop`
+exists, has `X-CosmicApplet=true`, and its `Exec` points to the installed executable.
+A binary in `~/.local/bin` alone is not a complete installation. Rerun `just install` as your desktop user if needed.
+A direct development launch does not reproduce the panel's environment or popup placement.
 
 ## Connect and use
 
