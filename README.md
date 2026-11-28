@@ -35,8 +35,8 @@ rustup update stable
 rustup default stable
 ```
 
-The checked-in `Cargo.lock` selects libcosmic revision `95236a944bfd51c63a2fc65fe50a592c47168d40`
-for the COSMIC 1.11 compatibility baseline, including upstream startup socket fixes.
+The checked-in `Cargo.lock` selects libcosmic revision `be7937d5c2495d002311709d0e68c3f8f845265a`,
+matching the COSMIC Epoch 1.12.0 applets, panel, and settings release baseline.
 The build recipes use `--locked`; keep the lockfile rather than updating all dependencies when troubleshooting.
 
 ## Build and install
